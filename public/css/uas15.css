@@ -1,0 +1,112 @@
+/* ============================================================
+   UAS Project Akhir 15 - Role Admin/Operator, foto Participant,
+   pendaftaran publik. Mengikuti tema hitam-putih KursusKu
+   (variabel --kk-* berasal dari resources/css/app.css).
+   ============================================================ */
+
+/* ---------- Foto participant ---------- */
+.kk-photo {
+    display: block;
+    flex: none;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: var(--kk-card);
+}
+.kk-photo-sm { width: 36px; height: 36px; }
+.kk-photo-md { width: 48px; height: 48px; }
+.kk-photo-lg { width: 72px; height: 72px; }
+.kk-photo-xl { width: 128px; height: 128px; box-shadow: 0 0 0 6px #000, 0 0 0 8px var(--kk-gray); }
+
+/* ---------- Badge role ---------- */
+.kk-role.is-operator { background: transparent; border-color: #fff; color: #fff; }
+
+/* ---------- Kolom Peran (dropdown navbar) ---------- */
+.kk-dropdown-head .kk-role { margin-top: 0.35rem; font-size: 0.75rem; padding: 0 0.7rem; }
+
+/* ---------- Upload foto ---------- */
+.kk-upload {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border: 2px dashed var(--kk-gray);
+    border-radius: var(--kk-radius);
+    background: #000;
+    transition: 0.2s linear;
+}
+.kk-upload:hover,
+.kk-upload:focus-within { border-color: #fff; }
+.kk-upload.is-invalid { border-color: var(--kk-full); }
+.kk-upload-body { flex: 1; min-width: 0; }
+.kk-upload input[type='file'] { background-color: #000; }
+.kk-upload input[type='file']::file-selector-button {
+    background: #fff;
+    color: #000;
+    border: 0;
+    border-radius: 6px;
+    padding: 0.3rem 0.8rem;
+    margin-right: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ---------- Tabel hak akses (RBAC) ---------- */
+.kk-rbac th.is-me,
+.kk-rbac td.is-me { background: #0d0d0d; }
+.kk-rbac thead th.is-me { border-bottom-color: #fff; color: #fff; }
+.kk-yes,
+.kk-no {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+.kk-yes { color: #fff; }
+.kk-no { color: var(--kk-gray); }
+.kk-yes::before,
+.kk-no::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+.kk-no::before { background: transparent; border: 2px solid currentColor; width: 9px; height: 9px; }
+
+/* ---------- Dashboard staff ---------- */
+.kk-quick {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.75rem;
+}
+.kk-quick a {
+    display: block;
+    padding: 1rem 1.1rem;
+    border: 2px solid var(--kk-gray);
+    border-radius: var(--kk-radius);
+    background: var(--kk-card);
+    color: #fff;
+    text-decoration: none;
+    transition: 0.2s linear;
+}
+.kk-quick a:hover { border-color: #fff; transform: translateY(-3px); }
+.kk-quick strong { display: block; line-height: 1.2; }
+.kk-quick small { color: var(--kk-gray); }
+
+/* ---------- Catatan kecil di bawah form ---------- */
+.kk-note { color: var(--kk-gray); font-size: 0.85rem; }
+.kk-required::after { content: ' *'; color: var(--kk-full); }
+
+/* ---------- Halaman 403 ---------- */
+.kk-error-code {
+    font-size: clamp(4rem, 12vw, 7rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+}
+
+@media (max-width: 575.98px) {
+    .kk-upload { flex-direction: column; align-items: flex-start; }
+}

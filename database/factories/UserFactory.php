@@ -23,7 +23,7 @@ class UserFactory extends Factory
             'phone' => fake()->optional()->numerify('08##########'),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
-            'role' => 'user',
+            'role' => User::ROLE_OPERATOR,
             'is_active' => true,
             'remember_token' => Str::random(10),
         ];
@@ -39,7 +39,14 @@ class UserFactory extends Factory
     public function admin(): static
     {
         return $this->state(fn (array $attributes) => [
-            'role' => 'admin',
+            'role' => User::ROLE_ADMIN,
+        ]);
+    }
+
+    public function operator(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => User::ROLE_OPERATOR,
         ]);
     }
 }

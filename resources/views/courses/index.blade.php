@@ -5,10 +5,10 @@
 @section('content')
 <div class="kk-page-head">
     <div>
-        <h1>Daftar Kursus</h1>
-        <p>Cari berdasarkan kode atau nama, saring berdasarkan status. Hasil dibagi 10 data per halaman.</p>
+        <h1>Kelola Course</h1>
+        <p>Admin dan Operator dapat memperbarui course. Aksi delete hanya tersedia untuk Admin.</p>
     </div>
-    <a href="{{ route('courses.create') }}" class="btn btn-accent">+ Tambah Kursus</a>
+    <a href="{{ route('courses.create') }}" class="btn btn-accent">+ Tambah Course</a>
 </div>
 
 {{-- Dashboard count (tidak terpengaruh search/filter) --}}

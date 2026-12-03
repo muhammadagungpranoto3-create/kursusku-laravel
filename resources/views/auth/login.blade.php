@@ -7,8 +7,8 @@
     <div class="col-md-8 col-lg-5">
         <div class="kk-auth-head text-center">
             <span class="kk-brand-mark kk-auth-mark" aria-hidden="true">K</span>
-            <h1>Masuk ke KursusKu</h1>
-            <p>Gunakan username atau email akun Anda.</p>
+            <h1>Masuk Staff KursusKu</h1>
+            <p>Untuk Admin dan Operator. Gunakan username atau email akun Anda.</p>
         </div>
 
         <form method="POST" action="{{ route('login.store') }}" class="form-glass p-4 p-md-5" novalidate>
@@ -53,13 +53,14 @@
             <button type="submit" class="btn btn-accent w-100 py-2">Masuk</button>
 
             <p class="text-center mt-4 mb-0 kk-muted">
-                Belum punya akun? <a class="kk-link" href="{{ route('register') }}">Daftar sekarang</a>
+                Ingin mendaftar ke course? <a class="kk-link" href="{{ route('registration.create') }}">Buka form pendaftaran</a>
             </p>
         </form>
 
         @if (app()->environment('local'))
             <p class="text-center mt-3 kk-muted small">
-                Akun demo: <code>admin</code> / <code>admin123</code> (jalankan <code>php artisan db:seed --class=UserSeeder</code>)
+                Akun demo: <code>admin</code> / <code>admin123</code> &middot; <code>operator</code> / <code>operator123</code>
+                (jalankan <code>php artisan db:seed --class=UserSeeder</code>)
             </p>
         @endif
     </div>

@@ -16,6 +16,7 @@ class CourseSearchTest extends TestCase
     {
         parent::setUp();
 
+        $this->actingAsRole('operator');
         $this->seed(CourseSeeder::class);
         $this->seed(CourseDiscoverySeeder::class);
     }

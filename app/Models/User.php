@@ -18,6 +18,15 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    // UAS Project Akhir 15 - role. "user" = akun biasa tanpa akses staff.
+    public const ROLE_ADMIN = 'admin';
+
+    public const ROLE_OPERATOR = 'operator';
+
+    public const ROLE_USER = 'user';
+
+    public const ROLES = [self::ROLE_ADMIN, self::ROLE_OPERATOR, self::ROLE_USER];
+
     protected function casts(): array
     {
         return [
@@ -31,12 +40,33 @@ class User extends Authenticatable
 
     public function isAdmin(): bool
     {
-        return $this->role === 'admin';
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    public function isOperator(): bool
+    {
+        return $this->role === self::ROLE_OPERATOR;
+    }
+
+    /** Staff = Admin atau Operator (boleh mengelola Course, Participant, Enrollment). */
+    public function isStaff(): bool
+    {
+        return $this->isAdmin() || $this->isOperator();
     }
 
     public function isActive(): bool
     {
         return (bool) $this->is_active;
+    }
+
+    /** Label role untuk tampilan: Admin / Operator / User. */
+    protected function roleLabel(): Attribute
+    {
+        return Attribute::get(fn () => match ($this->role) {
+            self::ROLE_ADMIN => 'Admin',
+            self::ROLE_OPERATOR => 'Operator',
+            default => 'User',
+        });
     }
 
     /** Inisial untuk logo profil, contoh "Muhammad Agung" -> "MA". */

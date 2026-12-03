@@ -11,8 +11,14 @@
             sehingga tidak ada data ganda dan laporan selalu sinkron.
         </p>
         <div class="d-flex gap-2 flex-wrap">
-            <a href="{{ route('enrollments.create') }}" class="btn btn-accent btn-lg">Daftarkan peserta</a>
-            <a href="{{ route('courses.index') }}" class="btn btn-ghost btn-lg">Kelola kursus</a>
+            <a href="{{ route('registration.create') }}" class="btn btn-accent btn-lg">Daftar course</a>
+            @auth
+                @if (auth()->user()->isStaff())
+                    <a href="{{ route('courses.index') }}" class="btn btn-ghost btn-lg">Kelola course</a>
+                @endif
+            @else
+                <a href="{{ route('login') }}" class="btn btn-ghost btn-lg">Masuk staff</a>
+            @endauth
         </div>
 
         <dl class="kk-facts">
@@ -29,7 +35,7 @@
             <h2>Pendaftaran terbaru</h2>
             @forelse ($recent as $enrollment)
                 <div class="kk-live-row">
-                    <span class="kk-avatar">{{ mb_strtoupper(mb_substr($enrollment->participant->name, 0, 1)) }}</span>
+                    @include('partials.participant-photo', ['participant' => $enrollment->participant, 'size' => 'sm'])
                     <div>
                         <strong>{{ $enrollment->participant->name }}</strong>
                         <small>{{ $enrollment->course->name }}</small>
@@ -45,7 +51,7 @@
 <section class="kk-section">
     <div class="kk-section-head">
         <h2>Program yang dibuka</h2>
-        <a href="{{ route('courses.index') }}">Lihat semua kursus</a>
+        <a href="{{ route('registration.create') }}">Daftar sekarang</a>
     </div>
 
     <div class="row g-3">
@@ -63,7 +69,7 @@
 
                     <div class="kk-course-foot">
                         <strong>Rp {{ number_format($course->fee, 0, ',', '.') }}</strong>
-                        <a class="btn btn-accent btn-sm" href="{{ route('enrollments.create', ['course' => $course->id]) }}">Daftar</a>
+                        <a class="btn btn-accent btn-sm" href="{{ route('registration.create', ['course' => $course->id]) }}">Daftar</a>
                     </div>
                 </article>
             </div>
@@ -71,8 +77,12 @@
             <div class="col-12">
                 <div class="kk-empty">
                     <strong>Belum ada kursus berstatus open.</strong>
-                    <p>Ubah status kursus menjadi open agar muncul di sini dan bisa didaftar.</p>
-                    <a class="btn btn-accent btn-sm" href="{{ route('courses.index') }}">Buka daftar kursus</a>
+                    <p>Staff dapat mengubah status kursus menjadi open agar muncul di sini dan bisa didaftar.</p>
+                    @auth
+                        @if (auth()->user()->isStaff())
+                            <a class="btn btn-accent btn-sm" href="{{ route('courses.index') }}">Buka daftar course</a>
+                        @endif
+                    @endauth
                 </div>
             </div>
         @endforelse

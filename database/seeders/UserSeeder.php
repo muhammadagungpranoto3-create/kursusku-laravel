@@ -26,6 +26,19 @@ class UserSeeder extends Seeder
             ],
         );
 
+        // UAS Project Akhir 15 - akun Operator (hak akses lebih terbatas dari Admin).
+        User::updateOrCreate(
+            ['username' => 'operator'],
+            [
+                'name' => 'Operator KursusKu',
+                'email' => 'operator@kursusku.test',
+                'password' => 'operator123',
+                'role' => 'operator',
+                'is_active' => true,
+                'phone' => '081200000005',
+            ],
+        );
+
         User::updateOrCreate(
             ['username' => 'bima'],
             [

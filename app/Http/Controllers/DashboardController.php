@@ -2,16 +2,33 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Course;
+use App\Models\Enrollment;
+use App\Models\Participant;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    /** Dashboard personal untuk user (bukan admin panel). */
+    /**
+     * Dashboard personal. Admin & Operator juga melihat ringkasan data operasional
+     * (Course, Participant, Enrollment); user biasa hanya melihat informasi akunnya.
+     */
     public function index(Request $request): View
     {
         $user = $request->user();
 
-        return view('dashboard', compact('user'));
+        $stats = null;
+
+        if ($user->isStaff()) {
+            $stats = [
+                'courses' => Course::count(),
+                'open' => Course::where('status', 'open')->count(),
+                'participants' => Participant::count(),
+                'enrollments' => Enrollment::count(),
+            ];
+        }
+
+        return view('dashboard', compact('user', 'stats'));
     }
 }

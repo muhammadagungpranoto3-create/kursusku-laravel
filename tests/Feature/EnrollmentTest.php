@@ -12,6 +12,14 @@ class EnrollmentTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // UAS: enrollment oleh staff (Admin/Operator) setelah login.
+        $this->actingAsRole('operator');
+    }
+
     private function makeCourse(string $code = 'LRV-T1', array $override = []): Course
     {
         return Course::create(array_merge([
@@ -197,6 +205,6 @@ class EnrollmentTest extends TestCase
 
     public function test_alamat_lama_pendaftaran_dialihkan(): void
     {
-        $this->get('/pendaftaran')->assertRedirect('/enrollments/create');
+        $this->get('/pendaftaran')->assertRedirect('/daftar');
     }
 }

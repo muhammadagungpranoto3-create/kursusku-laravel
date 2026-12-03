@@ -77,12 +77,35 @@ $(document).on('change', '#participant_id', function () {
     $('#ticket-participant').text(name || '-');
 });
 
+// Form pendaftaran publik: nama yang diketik tampil di kartu tiket.
+$(document).on('input', '#name', function () {
+    if ($('#ticket').length) {
+        $('#ticket-participant').text($.trim(this.value) || '-');
+    }
+});
+
 // Nilai awal (old input setelah validasi gagal, atau ?course=ID).
 $(function () {
     if ($('#ticket').length) {
         $('#participant_id').trigger('change');
+        $('#name').trigger('input');
         $('#course_id').trigger('change');
     }
+});
+
+/* ------------------------------------------------------------
+   UAS Project Akhir 15 - pratinjau foto sebelum diunggah.
+   Hanya tampilan; validasi tipe & ukuran file tetap dilakukan di server.
+   ------------------------------------------------------------ */
+$(document).on('change', '[data-photo-preview]', function () {
+    const file = this.files && this.files[0];
+    const $img = $($(this).data('photo-preview'));
+
+    if (!file || !file.type.startsWith('image/') || !$img.length) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => $img.attr('src', e.target.result);
+    reader.readAsDataURL(file);
 });
 
 /* ------------------------------------------------------------

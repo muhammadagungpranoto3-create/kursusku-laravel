@@ -1014,3 +1014,26 @@ code {
     color: #fca5a5;
 }
 
+
+/* ---------- UAS Project Akhir 15: foto Participant ---------- */
+.kk-photo {
+    display: block;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #2a2a2a;
+    flex: none;
+    border: 1px solid var(--kk-line);
+}
+.kk-photo-xs { width: 28px; height: 28px; }
+.kk-photo-sm { width: 40px; height: 40px; }
+.kk-photo-lg { width: 96px; height: 96px; }
+.kk-photo-xl { width: 140px; height: 140px; }
+
+.kk-upload {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.kk-upload .form-text { margin-top: 0.35rem; }
+
+.kk-role.is-operator { background: transparent; border-color: #fff; color: #fff; }

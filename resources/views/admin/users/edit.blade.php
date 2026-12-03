@@ -35,8 +35,9 @@
             <div class="admin-form-group">
                 <label for="role">Role</label>
                 <select id="role" name="role" required @disabled($user->id === auth()->id())>
-                    <option value="user" @selected(old('role', $user->role) === 'user')>User</option>
+                    <option value="operator" @selected(old('role', $user->role) === 'operator')>Operator</option>
                     <option value="admin" @selected(old('role', $user->role) === 'admin')>Admin</option>
+                    <option value="user" @selected(old('role', $user->role) === 'user')>User (tanpa akses staff)</option>
                 </select>
                 @if ($user->id === auth()->id())
                     <input type="hidden" name="role" value="{{ $user->role }}">

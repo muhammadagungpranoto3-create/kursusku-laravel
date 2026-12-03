@@ -19,8 +19,8 @@
     <div class="admin-form-grid" style="gap:1.25rem;">
         <div>
             <div style="font-size:0.75rem;font-weight:600;text-transform:uppercase;color:#6b7280;margin-bottom:0.25rem;">Role</div>
-            <span class="badge-role {{ $user->isAdmin() ? 'admin' : 'user' }}">
-                {{ $user->isAdmin() ? 'ADMIN' : 'USER' }}
+            <span class="badge-role {{ $user->role }}">
+                {{ mb_strtoupper($user->role_label) }}
             </span>
         </div>
         <div>

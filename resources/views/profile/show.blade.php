@@ -24,7 +24,7 @@
             @include('partials.avatar', ['user' => $user, 'size' => 'xl'])
             <h2 class="kk-profile-name">{{ $user->name }}</h2>
             <p class="kk-muted mb-2">&#64;{{ $user->username ?? 'tanpa-username' }}</p>
-            <span class="kk-role {{ $user->isAdmin() ? 'is-admin' : '' }}">{{ $user->isAdmin() ? 'Admin' : 'Pengguna' }}</span>
+            <span class="kk-role {{ $user->isAdmin() ? 'is-admin' : ($user->isOperator() ? 'is-operator' : '') }}">{{ $user->role_label }}</span>
         </section>
     </div>
 
@@ -36,7 +36,7 @@
                 <div><dt>Username</dt><dd>{{ $user->username ?? '-' }}</dd></div>
                 <div><dt>Email</dt><dd>{{ $user->email }}</dd></div>
                 <div><dt>Telepon</dt><dd>{{ $user->phone ?: '-' }}</dd></div>
-                <div><dt>Peran</dt><dd>{{ $user->isAdmin() ? 'Admin' : 'Pengguna' }}</dd></div>
+                <div><dt>Peran</dt><dd>{{ $user->role_label }}</dd></div>
                 <div><dt>Status</dt><dd>{{ $user->is_active ? 'Aktif' : 'Nonaktif' }}</dd></div>
                 <div><dt>Login terakhir</dt><dd>{{ $user->last_login_at?->format('d/m/Y H:i') ?? 'Belum pernah' }}</dd></div>
                 <div><dt>Bergabung</dt><dd>{{ $user->created_at?->translatedFormat('d F Y') ?? '-' }}</dd></div>

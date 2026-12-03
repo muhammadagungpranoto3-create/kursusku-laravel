@@ -33,7 +33,7 @@
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
                 @if ($participants->isEmpty())
-                    <div class="form-text">Belum ada participant. Jalankan <code>php artisan db:seed --class=ParticipantSeeder</code>.</div>
+                    <div class="form-text">Belum ada participant. <a class="kk-link" href="{{ route('participants.create') }}">Tambah participant</a> terlebih dahulu.</div>
                 @endif
             </div>
 

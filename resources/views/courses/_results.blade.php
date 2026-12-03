@@ -34,13 +34,15 @@
                                 <div class="d-flex gap-1 flex-wrap justify-content-end">
                                     <a href="{{ route('courses.show', $course) }}" class="btn btn-sm btn-soft">Detail</a>
                                     <a href="{{ route('courses.edit', $course) }}" class="btn btn-sm btn-soft">Edit</a>
-                                    <form method="POST"
-                                          action="{{ route('courses.destroy', $course) }}"
-                                          onsubmit="return confirm('Hapus kursus ini? Data enrollment kursus ini ikut terhapus.')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-soft-danger">Hapus</button>
-                                    </form>
+                                    @can('delete-course')
+                                        <form method="POST"
+                                              action="{{ route('courses.destroy', $course) }}"
+                                              onsubmit="return confirm('Hapus kursus ini? Data enrollment kursus ini ikut terhapus.')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-soft-danger">Hapus</button>
+                                        </form>
+                                    @endcan
                                 </div>
                             </td>
                         </tr>

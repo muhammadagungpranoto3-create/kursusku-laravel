@@ -63,17 +63,24 @@ class LoginController extends Controller
             ]);
         }
 
+        // UAS 15: hanya staff (admin / operator) yang boleh masuk. Role lain ditolak.
+        if (! $user->isStaff()) {
+            Auth::logout();
+            RateLimiter::hit($throttleKey, 60);
+
+            throw ValidationException::withMessages([
+                'login' => 'Akun ini tidak memiliki akses staff.',
+            ]);
+        }
+
         // Catat waktu login terakhir
         $user->forceFill(['last_login_at' => now()])->save();
 
         RateLimiter::clear($throttleKey);
         $request->session()->regenerate(); // cegah session fixation
 
-        $destination = $user->isAdmin()
-            ? route('admin.dashboard')
-            : route('dashboard');
-
-        return redirect()->intended($destination)
+        // Admin dan Operator sama-sama mendarat di dashboard staff.
+        return redirect()->intended(route('dashboard'))
             ->with('success', 'Selamat datang, '.$user->name.'.');
     }
 

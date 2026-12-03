@@ -7,8 +7,8 @@
 <section class="admin-panel">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem;">
         <div>
-            <h2 class="admin-panel-title">Daftar Pengguna</h2>
-            <p class="admin-panel-sub" style="margin:0;">Kelola akun administrator dan peserta terdaftar.</p>
+            <h2 class="admin-panel-title">Akun Staff & Pengguna</h2>
+            <p class="admin-panel-sub" style="margin:0;">Kelola akun Admin dan Operator. Hanya Admin yang dapat membuka halaman ini.</p>
         </div>
         <div style="display:flex;align-items:center;gap:0.75rem;">
             <span class="btn-admin-ghost" style="cursor:default;">{{ $totalCount }} Pengguna</span>
@@ -21,6 +21,7 @@
         <select name="role">
             <option value="">Semua Role</option>
             <option value="admin" @selected($filters['role'] === 'admin')>Admin</option>
+            <option value="operator" @selected($filters['role'] === 'operator')>Operator</option>
             <option value="user" @selected($filters['role'] === 'user')>User</option>
         </select>
         <select name="status">
@@ -55,8 +56,8 @@
                         </td>
                         <td>@{{ $u->username }}</td>
                         <td>
-                            <span class="badge-role {{ $u->isAdmin() ? 'admin' : 'user' }}">
-                                {{ $u->isAdmin() ? 'ADMIN' : 'USER' }}
+                            <span class="badge-role {{ $u->role }}">
+                                {{ mb_strtoupper($u->role_label) }}
                             </span>
                         </td>
                         <td>

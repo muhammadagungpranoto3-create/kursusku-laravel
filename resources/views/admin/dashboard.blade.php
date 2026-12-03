@@ -54,8 +54,8 @@
                             <span>{{ $u->email }}</span>
                         </td>
                         <td>
-                            <span class="badge-role {{ $u->isAdmin() ? 'admin' : 'user' }}">
-                                {{ $u->isAdmin() ? 'ADMIN' : 'USER' }}
+                            <span class="badge-role {{ $u->role }}">
+                                {{ mb_strtoupper($u->role_label) }}
                             </span>
                         </td>
                         <td>

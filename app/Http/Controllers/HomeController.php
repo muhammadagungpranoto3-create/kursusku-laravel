@@ -18,11 +18,10 @@ class HomeController extends Controller
             ->orderBy('code')
             ->get();
 
-        $recent = Enrollment::with(['participant', 'course'])
-            ->latest()
-            ->latest('id')
-            ->take(3)
-            ->get();
+        // Identitas peserta hanya ditampilkan kepada staff yang login, bukan kepada Visitor.
+        $recent = auth()->check()
+            ? Enrollment::with(['participant', 'course'])->latest()->latest('id')->take(3)->get()
+            : collect();
 
         $stats = [
             'courses' => $featured->count(),

@@ -9,6 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="{{ asset('css/uas15.css') }}">
+    @stack('head')
 </head>
 <body>
     @include('partials.navbar')
@@ -21,6 +23,10 @@
             </div>
         @endif
 
+        @if (session('error'))
+            <div class="kk-inline-error" role="alert">{{ session('error') }}</div>
+        @endif
+
         @yield('content')
     </main>
 
@@ -30,5 +36,7 @@
             <span>Praktikum Pemrograman Web III, PTIK UIN Syech M. Djamil Djambek Bukittinggi</span>
         </div>
     </footer>
+
+    @stack('scripts')
 </body>
 </html>

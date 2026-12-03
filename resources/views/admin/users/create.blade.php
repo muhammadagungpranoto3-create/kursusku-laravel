@@ -34,8 +34,9 @@
             <div class="admin-form-group">
                 <label for="role">Role</label>
                 <select id="role" name="role" required>
-                    <option value="user" @selected(old('role', 'user') === 'user')>User</option>
+                    <option value="operator" @selected(old('role', 'operator') === 'operator')>Operator</option>
                     <option value="admin" @selected(old('role') === 'admin')>Admin</option>
+                    <option value="user" @selected(old('role') === 'user')>User (tanpa akses staff)</option>
                 </select>
                 @error('role')<div class="error">{{ $message }}</div>@enderror
             </div>

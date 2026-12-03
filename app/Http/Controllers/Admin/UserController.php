@@ -26,7 +26,7 @@ class UserController extends Controller
         }
 
         if ($role = $request->get('role')) {
-            if (in_array($role, ['admin', 'user'], true)) {
+            if (in_array($role, User::ROLES, true)) {
                 $query->where('role', $role);
             }
         }
@@ -94,8 +94,14 @@ class UserController extends Controller
         $user->username = Str::lower($data['username']);
         $user->email = Str::lower($data['email']);
         $user->phone = $data['phone'] ?? null;
-        $user->role = $data['role'];
-        $user->is_active = $request->boolean('is_active', true);
+
+        if ($user->id === auth()->id()) {
+            // Admin tidak boleh menurunkan role atau menonaktifkan akunnya sendiri.
+            $user->is_active = true;
+        } else {
+            $user->role = $data['role'];
+            $user->is_active = $request->boolean('is_active', true);
+        }
 
         if (! empty($data['password'])) {
             $user->password = $data['password'];
@@ -152,7 +158,7 @@ class UserController extends Controller
                 Rule::unique('users', 'email')->ignore($userId),
             ],
             'phone' => ['nullable', 'string', 'max:20'],
-            'role' => ['required', Rule::in(['admin', 'user'])],
+            'role' => ['required', Rule::in(User::ROLES)],
             'is_active' => ['sometimes', 'boolean'],
         ];
 
@@ -173,6 +179,7 @@ class UserController extends Controller
             'password.min' => 'Password minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi password tidak cocok.',
             'role.required' => 'Role wajib dipilih.',
+            'role.in' => 'Role harus Admin, Operator, atau User.',
         ]);
     }
 }

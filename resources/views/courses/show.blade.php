@@ -53,7 +53,7 @@
             <ul class="kk-people">
                 @forelse ($course->enrollments as $enrollment)
                     <li>
-                        <span class="kk-avatar">{{ mb_strtoupper(mb_substr($enrollment->participant->name, 0, 1)) }}</span>
+                        @include('partials.participant-photo', ['participant' => $enrollment->participant, 'size' => 'sm'])
                         <div>
                             <strong>{{ $enrollment->participant->name }}</strong>
                             <small>{{ $enrollment->participant->email }}</small>

@@ -9,8 +9,22 @@
         <h1 class="kk-dash-title">Halo, <span>{{ $user->name }}</span></h1>
         <p class="kk-dash-lead">Kelola informasi akun, foto profil, dan keamanan kata sandi Anda dari satu tempat.</p>
     </div>
-    <a href="{{ route('courses.index') }}" class="btn btn-accent">Jelajahi Kursus</a>
+    @if ($user->isStaff())
+        <a href="{{ route('courses.index') }}" class="btn btn-accent">Kelola Course</a>
+    @else
+        <a href="{{ route('registration.create') }}" class="btn btn-accent">Daftar Course</a>
+    @endif
 </div>
+
+@if ($stats)
+    {{-- Data operasional: tampil untuk Admin dan Operator --}}
+    <div class="kk-stats kk-stats-4 mt-3">
+        <div><span>{{ $stats['courses'] }}</span><small>Total course</small></div>
+        <div><span>{{ $stats['open'] }}</span><small>Course open</small></div>
+        <div><span>{{ $stats['participants'] }}</span><small>Participant</small></div>
+        <div><span>{{ $stats['enrollments'] }}</span><small>Enrollment</small></div>
+    </div>
+@endif
 
 <div class="row g-4 mt-1">
     <div class="col-lg-4">
@@ -19,7 +33,7 @@
             <h2 class="kk-profile-name mt-3">{{ $user->name }}</h2>
             <p class="kk-muted mb-2">{{ $user->email }}</p>
             <div class="d-flex justify-content-center gap-2 mb-3">
-                <span class="kk-role {{ $user->isAdmin() ? 'is-admin' : '' }}">{{ $user->isAdmin() ? 'ADMIN' : 'USER' }}</span>
+                <span class="kk-role {{ $user->isAdmin() ? 'is-admin' : ($user->isOperator() ? 'is-operator' : '') }}">{{ mb_strtoupper($user->role_label) }}</span>
                 <span class="badge-status {{ $user->is_active ? '' : 'inactive' }}" style="font-size:0.8rem;">
                     <span class="dot" style="width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;"></span>
                     {{ $user->is_active ? 'Aktif' : 'Nonaktif' }}

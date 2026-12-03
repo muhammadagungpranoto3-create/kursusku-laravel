@@ -10,6 +10,14 @@ class CourseCrudTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // UAS: Course dikelola staff, jadi tes CRUD berjalan sebagai Admin (boleh delete).
+        $this->actingAsRole('admin');
+    }
+
     private function validData(array $override = []): array
     {
         return array_merge([
