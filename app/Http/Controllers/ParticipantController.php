@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ParticipantRequest;
 use App\Models\Participant;
+use App\Services\ActivityLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -50,6 +51,8 @@ class ParticipantController extends Controller
 
         $participant = Participant::create($data);
 
+        ActivityLogger::created('Participant', $participant->id, "Menambahkan participant {$participant->name}.");
+
         return to_route('participants.show', $participant)
             ->with('success', 'Participant berhasil ditambahkan.');
     }
@@ -85,6 +88,8 @@ class ParticipantController extends Controller
             Participant::deletePhotoFile($oldPhoto);
         }
 
+        ActivityLogger::updated('Participant', $participant->id, "Memperbarui participant {$participant->name}.");
+
         return to_route('participants.show', $participant)
             ->with('success', 'Participant berhasil diperbarui.');
     }
@@ -92,10 +97,14 @@ class ParticipantController extends Controller
     public function destroy(Participant $participant): RedirectResponse
     {
         $photo = $participant->photo;
+        $id = $participant->id;
+        $name = $participant->name;
 
         // Enrollment milik participant ikut terhapus (cascadeOnDelete di migration).
         $participant->delete();
         Participant::deletePhotoFile($photo);
+
+        ActivityLogger::deleted('Participant', $id, "Menghapus participant {$name}.");
 
         return to_route('participants.index')
             ->with('success', 'Participant berhasil dihapus.');

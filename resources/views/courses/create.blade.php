@@ -8,7 +8,7 @@
         <h1 class="h3 mb-3 fw-bold">Tambah Kursus</h1>
 
         {{-- novalidate: validasi browser dimatikan agar validasi server (Form Request) bisa diuji --}}
-        <form method="POST" action="{{ route('courses.store') }}" class="form-glass p-4 p-md-5" novalidate>
+        <form method="POST" action="{{ route('courses.store') }}" class="form-glass p-4 p-md-5" enctype="multipart/form-data" novalidate>
             @csrf
 
             <div class="mb-3">
@@ -29,6 +29,11 @@
                 @error('name')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="image">Foto Course</label>
+                @include('partials.course-image-upload')
             </div>
 
             <div class="mb-3">

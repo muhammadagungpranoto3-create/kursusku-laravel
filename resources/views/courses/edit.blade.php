@@ -10,7 +10,7 @@
             <a href="{{ route('courses.show', $course) }}" class="btn btn-outline-secondary">Batal</a>
         </div>
 
-        <form method="POST" action="{{ route('courses.update', $course) }}" class="form-glass p-4 p-md-5" novalidate>
+        <form method="POST" action="{{ route('courses.update', $course) }}" class="form-glass p-4 p-md-5" enctype="multipart/form-data" novalidate>
             @csrf
             @method('PUT')
 
@@ -32,6 +32,11 @@
                 @error('name')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="image">Foto Course</label>
+                @include('partials.course-image-upload', ['course' => $course])
             </div>
 
             <div class="mb-3">

@@ -1,0 +1,129 @@
+/* ============================================================
+   UAS Project Akhir 16 - Audit Log, foto Course, dashboard analitik.
+   Mengikuti tema hitam-putih KursusKu (variabel --kk-* dari app.css).
+   ============================================================ */
+
+/* ---------- Foto course ---------- */
+.kk-course-thumb {
+    display: block;
+    width: 56px;
+    height: 40px;
+    flex: none;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--kk-gray);
+    background: var(--kk-card-2);
+}
+.kk-course-cover {
+    display: block;
+    width: calc(100% + 2.5rem);
+    margin: -1.25rem -1.25rem 1rem;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--kk-radius) var(--kk-radius) 0 0;
+    background: var(--kk-card-2);
+}
+.kk-course-hero-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--kk-radius);
+    border: 2px solid var(--kk-gray);
+    background: var(--kk-card-2);
+}
+.kk-course-preview {
+    width: 160px;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--kk-radius-sm);
+    border: 2px solid var(--kk-gray);
+    background: var(--kk-card-2);
+    flex: none;
+}
+.kk-cell-course { display: flex; align-items: center; gap: 0.75rem; }
+.kk-cell-course strong { display: block; line-height: 1.2; }
+
+/* ---------- Audit Log ---------- */
+.kk-act {
+    display: inline-block;
+    min-width: 66px;
+    text-align: center;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border: 2px solid currentColor;
+}
+.kk-act-create { color: #4ade80; }
+.kk-act-update { color: #60a5fa; }
+.kk-act-delete { color: var(--kk-full); }
+.kk-log-user strong { display: block; line-height: 1.2; }
+.kk-log-user small { color: var(--kk-muted); }
+.kk-log-time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kk-log-ip { font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; color: var(--kk-muted); }
+
+/* ---------- Analytics: KPI ---------- */
+.kk-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+}
+.kk-kpi {
+    padding: 1rem 1.1rem;
+    border: 2px solid var(--kk-gray);
+    border-radius: var(--kk-radius);
+    background: var(--kk-card);
+}
+.kk-kpi small { display: block; color: var(--kk-muted); font-size: 0.8rem; }
+.kk-kpi strong { display: block; font-size: 1.7rem; line-height: 1.25; word-break: break-word; }
+.kk-kpi em { display: block; font-style: normal; color: var(--kk-muted); font-size: 0.78rem; }
+
+/* ---------- Analytics: grafik ---------- */
+.kk-chart-sub { color: var(--kk-muted); font-size: 0.85rem; margin: -0.6rem 0 1rem; }
+.kk-legend { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem; font-size: 0.82rem; color: var(--kk-muted); }
+.kk-legend i { width: 14px; height: 14px; border-radius: 3px; background: #60a5fa; display: inline-block; }
+
+.kk-hbars { display: grid; gap: 0.7rem; }
+.kk-hbar-head { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.88rem; margin-bottom: 0.25rem; }
+.kk-hbar-head span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kk-hbar-head b { font-variant-numeric: tabular-nums; }
+.kk-hbar-track { height: 12px; border-radius: 999px; background: var(--kk-card-2); border: 1px solid var(--kk-line); overflow: hidden; }
+.kk-hbar-track span { display: block; height: 100%; border-radius: 999px; background: #60a5fa; }
+
+.kk-linechart { width: 100%; height: auto; display: block; }
+.kk-linechart .grid { stroke: var(--kk-line); stroke-width: 1; }
+.kk-linechart .axis { fill: var(--kk-muted); font-size: 11px; }
+.kk-linechart .line { fill: none; stroke: #60a5fa; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.kk-linechart .dot { fill: #60a5fa; stroke: #000; stroke-width: 2; }
+.kk-linechart .val { fill: #fff; font-size: 12px; font-weight: 700; text-anchor: middle; }
+.kk-chart-empty { color: var(--kk-muted); text-align: center; padding: 2rem 0; }
+
+@media (max-width: 575.98px) {
+    .kk-course-preview { width: 120px; }
+}
+
+/* ---------- Perbaikan beranda: panel "Pendaftaran terbaru" ----------
+   Aturan `.kk-hero-visual img` (lebar 100%, rasio 5/4, hitam-putih) dibuat untuk foto besar
+   di hero, tetapi ikut mengenai foto participant di dalam panel sehingga fotonya memanjang
+   dan nama tertimpa. Di sini foto participant dikembalikan menjadi bulat berukuran tetap. */
+.kk-hero-visual .kk-live .kk-photo,
+.kk-hero-visual:hover .kk-live .kk-photo {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    object-fit: cover;
+    filter: none;
+    flex: none;
+}
+.kk-hero-visual .kk-live .kk-live-row > div { min-width: 0; }
+.kk-hero-visual .kk-live .kk-live-row small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

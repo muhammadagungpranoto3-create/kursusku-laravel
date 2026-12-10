@@ -26,6 +26,10 @@
     </div>
 @endif
 
+@if ($analytics)
+    @include('partials.analytics', ['analytics' => $analytics])
+@endif
+
 <div class="row g-4 mt-1">
     <div class="col-lg-4">
         <section class="kk-panel kk-profile-card p-4 text-center">

@@ -11,6 +11,16 @@ class StoreCourseRequest extends FormRequest
         return true;
     }
 
+    public function messages(): array
+    {
+        return [
+            'image.image' => 'Foto course harus berupa gambar.',
+            'image.mimes' => 'Foto course harus berformat JPG, JPEG, PNG, atau WEBP.',
+            'image.max' => 'Ukuran foto course maksimal 2 MB.',
+            'image.uploaded' => 'Foto course gagal diunggah. Pastikan ukurannya maksimal 2 MB.',
+        ];
+    }
+
     public function rules(): array
     {
         return [
@@ -21,6 +31,8 @@ class StoreCourseRequest extends FormRequest
             'quota' => ['required', 'integer', 'between:1,500'],
             'start_date' => ['required', 'date'],
             'status' => ['required', 'in:draft,open,closed'],
+            // UAS 16 - foto course: harus gambar asli (dicek dari isi file), maksimal 2 MB.
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 }

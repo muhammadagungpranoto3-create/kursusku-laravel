@@ -6,6 +6,7 @@ use App\Http\Requests\PublicRegistrationRequest;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Participant;
+use App\Services\ActivityLogger;
 use App\Services\ParticipantPhoto;
 use Illuminate\Database\QueryException;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -121,7 +122,11 @@ class RegistrationController extends Controller
                     'status'         => 'registered',
                 ]);
 
-                return compact('participant', 'course', 'isNew');
+                $enrollment = Enrollment::where('participant_id', $participant->id)
+                    ->where('course_id', $course->id)
+                    ->first();
+
+                return compact('participant', 'course', 'isNew', 'enrollment');
             });
         } catch (Throwable $e) {
             if ($newPhoto !== null && ! $photoUsed) {
@@ -152,6 +157,13 @@ class RegistrationController extends Controller
 
             return back()->withInput()->withErrors($result['errors']);
         }
+
+        // Pendaftaran publik dicatat tanpa user (Visitor tidak login).
+        ActivityLogger::created(
+            'Enrollment',
+            $result['enrollment']?->id,
+            "Pendaftaran publik: {$result['participant']->name} ke Course {$result['course']->name}."
+        );
 
         $message = $result['isNew']
             ? "Pendaftaran berhasil. {$result['participant']->name} terdaftar pada course {$result['course']->name}."

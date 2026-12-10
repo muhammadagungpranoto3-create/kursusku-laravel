@@ -24,6 +24,10 @@
 </div>
 
 <div class="row g-3">
+    <div class="col-12">
+        <img class="kk-course-hero-img" src="{{ $course->image_url }}" alt="Foto {{ $course->name }}">
+    </div>
+
     <div class="col-lg-7">
         <div class="kk-panel h-100">
             <h2 class="kk-panel-title">Informasi kursus</h2>

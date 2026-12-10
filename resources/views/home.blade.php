@@ -58,6 +58,7 @@
         @forelse ($featured as $course)
             <div class="col-md-6 col-lg-4">
                 <article class="kk-course">
+                    <img class="kk-course-cover" src="{{ $course->image_url }}" alt="Foto {{ $course->name }}" loading="lazy">
                     <div class="d-flex justify-content-between align-items-start gap-2">
                         <span class="course-code">{{ $course->code }}</span>
                         <span class="kk-date">Mulai {{ $course->start_date->locale('id')->translatedFormat('d M Y') }}</span>

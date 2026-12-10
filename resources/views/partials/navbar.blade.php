@@ -35,6 +35,9 @@
                         {{-- Hanya Admin: kelola akun Admin / Operator --}}
                         @can('manage-staff')
                             <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.activity-logs.*') ? 'active' : '' }}" href="{{ route('admin.activity-logs.index') }}">Audit Log</a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">Akun Staff</a>
                             </li>
                         @endcan

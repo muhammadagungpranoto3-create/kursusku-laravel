@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Participant;
+use App\Services\DashboardAnalytics;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -19,6 +20,7 @@ class DashboardController extends Controller
         $user = $request->user();
 
         $stats = null;
+        $analytics = null;
 
         if ($user->isStaff()) {
             $stats = [
@@ -27,8 +29,11 @@ class DashboardController extends Controller
                 'participants' => Participant::count(),
                 'enrollments' => Enrollment::count(),
             ];
+
+            // UAS Project Akhir 16 - KPI dan grafik dari query database.
+            $analytics = app(DashboardAnalytics::class)->summary();
         }
 
-        return view('dashboard', compact('user', 'stats'));
+        return view('dashboard', compact('user', 'stats', 'analytics'));
     }
 }

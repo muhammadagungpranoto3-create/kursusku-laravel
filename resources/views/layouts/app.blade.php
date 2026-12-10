@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('css/uas15.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/uas16.css') }}">
     @stack('head')
 </head>
 <body>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Foto course belum tersedia">
+  <rect width="640" height="400" fill="#0d0d0d"/>
+  <rect x="1" y="1" width="638" height="398" fill="none" stroke="#3a3a3a" stroke-width="2"/>
+  <g fill="none" stroke="#bdbcbc" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M320 140 L440 185 L320 230 L200 185 Z"/>
+    <path d="M250 212 V262 C250 276 380 276 390 262 V212"/>
+    <path d="M440 185 V245"/>
+  </g>
+  <text x="320" y="320" fill="#bdbcbc" font-family="Arial, sans-serif" font-size="26" text-anchor="middle" letter-spacing="2">FOTO COURSE BELUM TERSEDIA</text>
+</svg>

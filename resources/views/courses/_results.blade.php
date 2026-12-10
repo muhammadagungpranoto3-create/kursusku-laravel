@@ -25,7 +25,12 @@
                         @endphp
                         <tr>
                             <td><span class="course-code">{{ $course->code }}</span></td>
-                            <td class="fw-semibold">{{ $course->name }}</td>
+                            <td>
+                                <div class="kk-cell-course">
+                                    <img class="kk-course-thumb" src="{{ $course->image_url }}" alt="Foto {{ $course->name }}" width="56" height="40" loading="lazy">
+                                    <strong>{{ $course->name }}</strong>
+                                </div>
+                            </td>
                             <td>Rp {{ number_format($course->fee, 0, ',', '.') }}</td>
                             <td>@include('partials.seat-meter', ['enrolled' => $course->enrollments_count, 'quota' => $course->quota])</td>
                             <td>{{ $course->start_date->format('d/m/Y') }}</td>
